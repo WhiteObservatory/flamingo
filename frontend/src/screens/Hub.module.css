@@ -809,3 +809,47 @@
     display: flex;
   }
 }
+
+.mathShelf {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--х-страница);
+  padding: var(--х-14);
+  overflow-wrap: anywhere;
+}
+.mathList { overflow: auto; min-height: 0; }
+.mathBar, .mathItem {
+  display: flex;
+  align-items: center;
+  gap: var(--х-10);
+  flex-wrap: wrap;
+  padding: var(--х-8) var(--х-4);
+}
+.mathBar a { margin-inline-start: auto; color: var(--х-зелёный-текст); }
+.mathBar button, .mathBar input {
+  border-radius: var(--х-6);
+  padding: var(--х-6) var(--х-10);
+  background: var(--х-карта);
+  border: thin solid var(--х-линия);
+}
+.mathBar input { min-width: 0; flex: 1; }
+.mathBar button:disabled { opacity: .4; }
+.mathItem {
+  width: 100%;
+  text-align: start;
+  border: none;
+  border-bottom: thin solid var(--х-линия);
+  background: transparent;
+  cursor: pointer;
+}
+.mathItem span { flex: 1; }
+.mathItem small { color: var(--х-зелёный); }
+.mathItem:hover, .mathBar button:enabled:hover { background: var(--х-зелёный-фон); cursor: pointer; }
+.mathTitle { padding: var(--х-8) 0; }
+.mathPages { flex: 1; min-height: 0; overflow: auto; }
+.mathPages canvas { display: block; width: 100%; max-width: none; }
+.mathPages[data-zoom="1.5"] canvas { width: 150%; }
+.mathPages[data-zoom="2"] canvas { width: 200%; }
