@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Математическая лаборатория · Flamingo</title>
+<link rel="stylesheet" href="./lab.css"></head>
+<body>
+<header><b>flamingo.</b><a href="/sedum/anna/" target="_blank" rel="noopener">Урок с Анной ↗</a></header>
+<main><h1>Математическая лаборатория</h1>
+<nav aria-label="Занятия">
+<button aria-pressed="true" data-page="steps">Решение</button>
+<button aria-pressed="false" data-page="research">Гипотезы</button>
+<button aria-pressed="false" data-page="cube">Геометрия</button>
+<button aria-pressed="false" data-page="papers">Исследования</button>
+</nav>
+<section id="steps">
+<h2>Где изменилась логика?</h2>
+<p>Запиши по одному равенству на строке. Анна сравнит множества решений и подскажет, где остановиться.</p>
+<label for="work">Линейные уравнения с x или числовые дроби</label>
+<textarea id="work" rows="5" spellcheck="false" maxlength="1600">2(x + 3) = 14
+2x + 3 = 14</textarea>
+<div><button id="submit" class="go">Проверить шаги</button> <button id="example">Пример с дробями</button></div>
+<output id="result" aria-live="polite">В примере есть ошибка. Попробуй её найти.</output>
+<button id="explain" hidden>Показать проверенное решение</button><pre id="solution" hidden></pre>
+<small>SymPy · до 12 строк. Проверяем равносильность, а не способ рассуждения.</small>
+</section>
+<section id="research" hidden><h2>Квадрат суммы</h2>
+<p>Какие целые b и c сделают равенство верным для любого целого x? Сначала попробуй подобрать их самостоятельно.</p>
+<strong>(x + 3)² = x² + bx + c</strong>
+<div><label>b <input type="number" id="b" value="0" min="-100" max="100"></label> <label>c <input type="number" id="c" value="9" min="-100" max="100"></label></div>
+<button id="test" class="go">Искать контрпример</button>
+<output id="finding" aria-live="polite">Сравним обе части при x от 0 до 20.</output>
+<details><summary>Как построить доказательство</summary><p>Запиши квадрат как произведение двух одинаковых скобок. Умножь каждое слагаемое первой скобки на оба слагаемых второй. Собери два члена с x.</p>
+<pre id="proof"></pre><a href="/square.lean" target="_blank" rel="noopener">Файл для Lean 4 и Mathlib ↗</a></details></section>
+<section id="cube" hidden><h2>Сколько кубиков внутри?</h2>
+<p>Удвой ребро куба. Во сколько раз увеличится объём?</p>
+<div id="model" role="img" aria-label="Куб из единичных кубиков"></div>
+<label>Ребро <input type="range" min="1" max="6" value="3" id="side"></label>
+<label>Поворот <input type="range" min="-90" max="90" value="32" id="angle"></label>
+<output id="volume"></output><button id="geo">Открыть GeoGebra 3D</button> <a href="https://www.geogebra.org/3d" target="_blank" rel="noreferrer">В новой вкладке ↗</a>
+<div id="embed"></div></section>
+<section id="papers" hidden><h2>Как близко дробь подходит к π?</h2>
+<p>В каталоге OpenAI Math это тема № 017. Меняй уровень объяснения и сравнивай приближения.</p>
+<label>Уровень <select id="level"><option>Школьник</option><option>Студент</option><option>Преподаватель</option><option>Исследователь</option></select></label>
+<p id="reading"></p>
+<label>Дробь <select id="ratio"><option>22/7</option><option>333/106</option><option>355/113</option></select></label>
+<output id="distance"></output>
+<p>Рукописи проходят разные стадии проверки. Сверяй формулировку и версию с оригиналом.</p>
+<a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noreferrer">Каталог OpenAI Math ↗</a> · <a href="https://github.com/openai/math/tree/main/reasoning_traces" target="_blank" rel="noreferrer">Материалы к работам ↗</a>
+</section></main>
+<script type="module" src="./lab.js"></script></body></html>

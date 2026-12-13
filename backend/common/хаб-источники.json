@@ -1,5 +1,29 @@
 [
  {
+  "id": "flamingo-math",
+  "home": "https://flamingo.plus/math/",
+  "name": "Математическая лаборатория",
+  "снимок": true
+ },
+ {
+  "id": "openai-math",
+  "home": "https://github.com/openai/math",
+  "name": "OpenAI Math",
+  "снимок": true
+ },
+ {
+  "id": "lean-mathlib",
+  "home": "https://leanprover-community.github.io/mathlib4_docs/",
+  "name": "Lean 4 · Mathlib",
+  "снимок": true
+ },
+ {
+  "id": "sympy",
+  "home": "https://docs.sympy.org/latest/tutorials/intro-tutorial/index.html",
+  "name": "SymPy",
+  "снимок": true
+ },
+ {
   "id": "assembly",
   "home": "https://sciencegameslab.com/games/anatomy-assembly/",
   "name": "Anatomy Assembly",

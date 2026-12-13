@@ -302,7 +302,13 @@ const equivalentTrack=[
  {title:'Лента: две из шести равных частей закрашены.',n:2,d:6,base:'1/3',wholeGroups:3},
  {title:'На новой полоске две из восьми равных частей закрашены.',n:2,d:8,base:'1/4',wholeGroups:4}
 ];
+export function validFractionPair({n,d,base,wholeGroups}){
+ const parts=/^([0-9]+)\/([1-9][0-9]*)$/.exec(base);
+ return !!parts && n===2 && Number.isSafeInteger(d) && d>0 && d===2*wholeGroups &&
+  parts[1]==='1' && Number(parts[2])===wholeGroups;
+}
 export function thirdLesson(){
+ if(!equivalentTrack.every(validFractionPair)) throw Error('Несогласованные дроби в задании');
  let index=0,phase='decision',help=false,done=false;
  let guard=createTutor({equal:true,total:4,marked:2});
  const notes=[];

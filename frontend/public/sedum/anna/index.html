@@ -124,7 +124,9 @@ h1,.workspace[data-active=true] h1{font-size:clamp(1.35rem,2.1vw,2rem);line-heig
 <section class="materials" aria-labelledby="materials-title" hidden><h2 id="materials-title">Материалы занятия</h2>
  <div class="material-nav" aria-label="Тип материала"><button type="button" id="method-tab" aria-pressed="true">Методичка</button><button type="button" id="sources-tab" aria-pressed="false">Источники</button></div>
  <article id="method"><h3>Дроби: от рисунка к записи</h3><ol><li>Покажи целое на рисунке.</li><li>Проверь, одинаковы ли части по размеру.</li><li>Посчитай все равные части, затем — закрашенные.</li><li>Объясни, что означает каждое число в записи.</li></ol><p><strong>Для практики:</strong> нарисуй полоску из восьми равных частей. Закрась четыре и найди другую запись той же доли.</p></article>
- <article id="sources" hidden><h3>Источники</h3><p><a href="https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions" target="_blank" rel="noopener noreferrer">OpenStax: дроби на рисунках</a> <span class="muted">· на английском, откроется в новой вкладке</span></p><p>Учебные примеры с равными частями и разными записями одной доли.</p></article>
+ <article id="sources" hidden><h3>Источники</h3>
+ <p><a href="/math/" target="_blank" rel="noopener">Математическая лаборатория ↗</a> · <a href="https://github.com/openai/math" target="_blank" rel="noreferrer">OpenAI Math ↗</a></p>
+ <p>Напиши в ответе «проверь 2/4 = 1/2» или раздели шаги знаком →. Проверка не меняет результат урока.</p><p><a href="https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions" target="_blank" rel="noopener noreferrer">OpenStax: дроби на рисунках</a> <span class="muted">· на английском, откроется в новой вкладке</span></p><p>Учебные примеры с равными частями и разными записями одной доли.</p></article>
 </section>
 <aside class="teacher" aria-label="Участники"><h2>Участники</h2><div class="teacher-tile"><div class="avatar"><svg class="portrait" viewBox="0 0 1000 750" aria-hidden="true">
  <defs><clipPath id="lower-lip"><path d="M482 326 Q522 331 574 306 Q566 340 522 345 Q497 345 482 326Z"/></clipPath></defs>
@@ -160,6 +162,7 @@ h1,.workspace[data-active=true] h1{font-size:clamp(1.35rem,2.1vw,2rem);line-heig
 </footer>
 </div>
 <script type="module">
+import {checkSteps} from './math-check.mjs';
 import {joinSpeech} from './speech-track.mjs';
 import {firstLesson,secondLesson,thirdLesson,voiceTurn,lessonWelcome,lessonTopic,isWelcomeStop,spokenMath,difficultyVoice,confirmDifficulty} from './tutor-lesson.mjs';
 const output=document.querySelector('#output'),form=document.querySelector('form'),end=document.querySelector('#end'),reply=document.querySelector('#reply');
@@ -827,6 +830,14 @@ async function enterAnna(){
 document.querySelector('#start-lesson').addEventListener('click',enterAnna);
 let confirmBoard=false;
 async function submitReply(text,source='text'){
+ if(source==='text' && /^проверь\s+/iu.test(text)){
+  const current=tutor, at=stage;
+  coachBusy=true;lockAnswer(true);updateMic();
+  try{
+   const result=await checkSteps(text.replace(/^проверь\s+/iu,'').split(/→|->|;/));
+   return current===tutor && at===stage ? result.message : null;
+  }finally{coachBusy=false;if(!tutor.snapshot().done)lockAnswer(false);updateMic();}
+ }
  const heard=text.toLowerCase().replaceAll('ё','е').replace(/[.,!?;:—–-]/g,' ').replace(/\s+/g,' ').trim();
  const pair=/(?:^| )(?:2\s*[/⁄]\s*5|(?:две|два|2) (?:пятых|5 х))(?= |$)/.test(heard);
  const writing=/(?:^| )(?:напиши|напишите|запиши|запишите|покажи|нарисуй|написать|записать|на пиши)(?= |$)/.test(heard);

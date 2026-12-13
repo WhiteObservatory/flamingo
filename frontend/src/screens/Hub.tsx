@@ -98,6 +98,7 @@ function Рамка({ x, раз, свой = false }: {
   /** Открыть через посредник: сайт запрещает рамку или человек так выбрал. */
   свой?: boolean
 }) {
+  if (x.id === 'flamingo-math') return <iframe key={раз} className={s.frame} src="/math/" title={x.name} />
   if (свой) return <ЧерезПосредник x={x} раз={раз} />
   return (
     <>
@@ -521,7 +522,7 @@ export function Hub({ учитель = false, вошёл = false }: {
                 {учитель ? (
                   <button type="button" className={s.addrAct} onClick={() => setНаУрок(текущая)}>{тр("На урок")}</button>
                 ) : null}
-                {вошёл && ПОСРЕДНИК ? (
+                {вошёл && ПОСРЕДНИК && текущая.id !== 'flamingo-math' ? (
                   <button
                     type="button"
                     className={s.addrAct}
